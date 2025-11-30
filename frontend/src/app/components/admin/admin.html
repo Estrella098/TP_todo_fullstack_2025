@@ -1,0 +1,59 @@
+<div class="admin-container" data-theme="light">
+  <h2>Gestion des tâches</h2>
+
+ 
+  <div class="task-creation">
+    <input #title type="text" placeholder="Nouvelle tâche..." (keyup.enter)="createTask(title.value); title.value='';">
+    <button (click)="createTask(title.value); title.value='';">
+      Créer la tâche
+    </button>
+  </div>
+
+  <div class="admin-layout">
+    
+ 
+    <div class="unassigned-section">
+      <h3>Tâches non assignées</h3>
+      <div 
+        cdkDropList
+        id="unassigned"
+        [cdkDropListData]="unassignedTasks"
+        [cdkDropListConnectedTo]="connectedLists"
+        (cdkDropListDropped)="drop($event)"
+        class="drop-zone"
+        [class.empty]="unassignedTasks.length === 0"
+      >
+        <div *ngFor="let t of unassignedTasks"
+             cdkDrag
+             class="task-card">
+          <strong>{{t.title}}</strong>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="users-section">
+      <h3>Équipe</h3>
+      <div *ngFor="let user of users" class="user-card">
+        <h4>{{user.username}}</h4>
+        <div 
+          cdkDropList
+          [id]="'user-' + user.id"
+          [cdkDropListData]="user.tasks"
+          [cdkDropListConnectedTo]="connectedLists"
+          (cdkDropListDropped)="drop($event, user)"
+          class="drop-zone"
+          [class.empty]="user.tasks.length === 0"
+        >
+          <div *ngFor="let t of user.tasks"
+               cdkDrag
+               class="task-card">
+            <div class="task-title">{{t.title}}</div>
+            <div class="assigned-badge">Assignée</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
